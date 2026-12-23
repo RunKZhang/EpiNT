@@ -164,8 +164,22 @@ This project is licensed under the **MIT License**.
 See [`LICENSE`](./LICENSE) for details.
 
 
-## ⭐ Citation
+## 📚 Citation
 
-If you find this project useful, please consider starring the repository!
+If you find EpiNT, our pretrained models, or our code useful in your research,
+please consider citing our paper:
 
-To cite:
+**[Cross-Modal Epileptic Signal Harmonization: Frequency Domain Mapping Quantization for Pre-training a Unified Neurophysiological Transformer](https://arxiv.org/abs/2506.17068)**
+
+```bibtex
+@misc{zhang2025epint,
+  title         = {Cross-Modal Epileptic Signal Harmonization: Frequency Domain Mapping Quantization for Pre-training a Unified Neurophysiological Transformer},
+  author        = {Runkai Zhang and Hua Yu and John Q. Gan and Haixian Wang},
+  year          = {2025},
+  eprint        = {2506.17068},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2506.17068}
+}
+```
+
+If you find this repository helpful, please consider giving it a star ⭐!
