@@ -3,7 +3,6 @@ import os
 import pandas as pd
 import torch.nn as nn
 import torch.optim as optim
-import aim
 import time
 import random
 import string
@@ -186,7 +185,13 @@ class Base:
             print('Model weights in last layer fine tuning mode')
 
     def load_weights(self):
-        if self.args.run_name == None:
+        if self.args.run_name == "representations":
+            state = torch.load("weights/representations.bin", map_location="cpu", weights_only=True)
+            missing, extra = self.model.load_state_dict(state, strict=False)
+            if set(missing) != {"head.weight", "head.bias"} or extra:
+                raise ValueError(f"Unexpected backbone keys: missing={missing}, extra={extra}")
+            self.mode_load(self.args.experiment_name)
+        elif self.args.run_name is None:
             print('No model weights loaded, training from scratch')
         else:
             input_dir = os.path.join(self.args.RESULTS_DIR, 'Pretrain', self.args.model_name, self.args.run_name, 'checkpoints')

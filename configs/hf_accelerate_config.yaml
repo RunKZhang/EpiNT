@@ -3,7 +3,7 @@ debug: false
 distributed_type: 'NO'
 downcast_bf16: 'no'
 enable_cpu_affinity: false
-gpu_ids: '1' # '0' or '1' when single GPU
+gpu_ids: '0'
 machine_rank: 0
 main_training_function: main
 mixed_precision: fp16

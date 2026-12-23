@@ -22,4 +22,4 @@ CUK_IMHANS: '/your/path/CUK_IMHANS/'                                 # yes      
 CHB_MIT: '/your/path/CHB_MIT/physionet.org/files/chbmit/1.0.0/'      # yes                # https://physionet.org/content/chbmit/1.0.0/
 
 # Output Path
-DATASETS_OUTPUT_PATH: '~/ZRK/EpiNT/'
+DATASETS_OUTPUT_PATH: '../dataset/'

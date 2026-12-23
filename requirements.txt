@@ -12,3 +12,7 @@ torchinfo==1.8.0
 torchmetrics==1.4.0.post0
 torchvision==0.15.2+cu118
 transformers==4.33.3
+PyYAML
+pandas
+packaging
+matplotlib

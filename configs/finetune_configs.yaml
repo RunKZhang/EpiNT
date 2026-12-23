@@ -1,5 +1,5 @@
-downstream_dataset: '/your/path/downstream_dataset.hdf5'
-RESULTS_DIR: '/your/path/Results/'
+downstream_dataset: ./dataset/downstream_dataset.hdf5
+RESULTS_DIR: ./results
 
 # Experiment Parameters
 experiment_name: 'linear_probing' # linear_probing or finetuning or last_layer
@@ -15,8 +15,8 @@ d_model: 512
 dim_feedforward: 2048
 num_heads: 8
 num_layers: 6
-codebook_dim: 64
-codebook_size: 256
+codebook_dim: 256
+codebook_size: 512
 num_quantizer: 1
 
 # Optimization Parameters
@@ -40,4 +40,4 @@ train_batch_size: 1024
 # device: 1
 debug: True
 seed: 666
-run_name: '20241226_015111'
+run_name: 'representations'  # bundled encoder, local run ID, or null for scratch

@@ -1,21 +1,18 @@
 import torch
 import torch.nn as nn
 import numpy as np
-    
+
 class Quantize(nn.Module):
     def __init__(self, input_dim: int, vq_dim: int, num_embed: int, **kwargs):
         super(Quantize, self).__init__(**kwargs)
         self.input_dim = input_dim
         self.vq_dim = vq_dim
 
-        self.projector = torch.nn.init.normal_(torch.empty(input_dim))
-        self.projector = nn.Parameter(self.projector, requires_grad=False)
+        projector = torch.nn.init.normal_(torch.empty(input_dim))
+        self.register_buffer("projector", projector)
 
         codebook = torch.nn.init.normal_(torch.empty(num_embed, vq_dim))
-        # codebook = torch.nn.init.uniform_(torch.empty(num_embed, vq_dim))
-        # codebook = init_codebook_sine_cosine(num_embed, vq_dim, frequency_range=(0.5, 500), phase_range=(0, 2 * torch.pi))
-        # codebook = linear_combination_codebook(num_embed, vq_dim, self.projector.dtype)
-        self.codebook = nn.Parameter(codebook, requires_grad=False)
+        self.register_buffer("codebook", codebook)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         with torch.no_grad():
@@ -40,11 +37,11 @@ class VanillaQuantize(nn.Module):
         self.input_dim = input_dim
         self.vq_dim = vq_dim
 
-        self.projector = torch.nn.init.xavier_normal_(torch.empty(input_dim, vq_dim))
-        self.projector = nn.Parameter(self.projector, requires_grad=False)
+        projector = torch.nn.init.xavier_normal_(torch.empty(input_dim, vq_dim))
+        self.register_buffer("projector", projector)
 
         codebook = torch.nn.init.normal_(torch.empty(num_embed, vq_dim))
-        self.codebook = nn.Parameter(codebook, requires_grad=False)
+        self.register_buffer("codebook", codebook)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         with torch.no_grad():

@@ -7,6 +7,8 @@ Official implementation of the paper:
   <img src="assets/Workflow.png" alt="EpiNT Workflow" width="400"/>
 </p>
 
+**2026-12-23** Added new pretrained and MAYO fine-tuned weights.
+
 ## 🔍 Overview
 
 **EpiNT** is a Transformer-based pre-training framework for harmonizing **EEG** and **iEEG** signals in the context of epilepsy research and application. It uses:

@@ -85,7 +85,7 @@ class DownStreamDataset(Dataset):
             # read data into memory
             self.X_train, self.y_train, self.X_vali, self.y_vali = self._get_data(group, h5_file)
             # self.X_train, self.y_train, self.X_vali, self.y_vali = self._get_data_wo_cross(group, h5_file)
-            self.class_weights = compute_class_weight(None, classes = np.unique(self.y_train), y = self.y_train)
+            self.class_weights = compute_class_weight(class_weight=None, classes = np.unique(self.y_train), y = self.y_train)
             self.class_weights = torch.tensor(self.class_weights, dtype=torch.float32)
 
     def _get_h5_group(self):

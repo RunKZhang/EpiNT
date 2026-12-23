@@ -16,7 +16,16 @@ dependencies = [
   "torch",
   "accelerate",
   "numpy",
-  "scipy"
+  "scipy",
+  "PyYAML",
+  "safetensors",
+  "h5py",
+  "torchinfo",
+  "torchmetrics",
+  "torchvision",
+  "pandas",
+  "scikit-learn",
+  "packaging"
 ]
 
 [project.urls]
